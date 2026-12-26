@@ -1,7 +1,5 @@
 # Powershell: сбор базовой инфы о системе и сети
 
-# проверка DNS и доступность сети (ping 8.8.8.8/google.com),
-# статус ключевых служб Windows, 
 # вывод результата в терминал и сохранение в текстовый файл с датой, report-2026-12.26.txt
 
 $os = Get-CimInstance Win32_OperatingSystem
@@ -53,3 +51,19 @@ $dnsResult = Resolve-DnsName -Name 'google.com' -Type A -ErrorAction SilentlyCon
 Get-PSDrive -PSProvider FileSystem | Where-Object { $null -ne $_.Free } | Select-Object Name,
 @{ Name = 'UsedGB'; Expression = { [math]::Round($_.Used / 1GB, 2) } },
 @{ Name = 'FreeGB'; Expression = { [math]::Round($_.Free / 1GB, 2) } } | Format-Table -AutoSize
+
+# Service Status Check
+
+$services = @(
+    'Dhcp',         # DHCP client
+    'Dnscache',     # DNS client
+    'W32Time',      # Windows Time
+    'Spooler',      # Print Spooler
+    'wuauserv',     # Windows Update
+    'WinDefend'     # Windows Defender
+)   
+
+Get-service -Name $services -ErrorAction SilentlyContinue |
+    Select-object Name, DisplayName, Status, StartType |
+    Sort-object Status, Name | 
+    Format-Table -AutoSize
