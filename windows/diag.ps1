@@ -1,8 +1,5 @@
 # Powershell: сбор базовой инфы о системе и сети
 
-# Версия OC и время работы, 
-# IP-адрес, MAC-адрес, имя хоста, имя пользователя,
-# свободное место на дисках и загрузка RAM памяти,
 # проверка DNS и доступность сети (ping 8.8.8.8/google.com),
 # статус ключевых служб Windows, 
 # вывод результата в терминал и сохранение в текстовый файл с датой, report-2026-12.26.txt
@@ -35,3 +32,24 @@ Get-NetAdapter | Where-Object { $_.Status -eq 'Up' } | ForEach-Object {
         MacAddress = $_.MacAddress
     } 
 } | Format-Table -AutoSize
+
+
+# Network Connectivity Check
+
+$pingIP = Test-Connection -ComputerName '8.8.8.8'    -Count 2 -Quiet -ErrorAction SilentlyContinue
+# Count - отправляет 2 пакета, вместо 4 по умолчанию, Quiet - возвращает только True/False
+$pingDomain = Test-Connection -ComputerName 'google.com' -Count 2 -Quiet -ErrorAction SilentlyContinue
+$dnsResult = Resolve-DnsName -Name 'google.com' -Type A -ErrorAction SilentlyContinue
+# Resolve-DnsName - проверяет, проходит ли домен, днс имя google.com, возвращает объект с IP адресами
+
+[PSCustomObject]@{
+    Ping_8_8_8_8    = if ($pingIP) { 'OK' } else { 'FAIL' }
+    Ping_google_com = if ($pingDomain) { 'OK' } else { 'FAIL' }
+    DNS_Resolve     = if ($dnsResult) { ($dnsResult.IPAddress -join ', ') } else { 'FAIL' }
+} | Format-List
+
+# Disk Space Information
+
+Get-PSDrive -PSProvider FileSystem | Where-Object { $null -ne $_.Free } | Select-Object Name,
+@{ Name = 'UsedGB'; Expression = { [math]::Round($_.Used / 1GB, 2) } },
+@{ Name = 'FreeGB'; Expression = { [math]::Round($_.Free / 1GB, 2) } } | Format-Table -AutoSize
