@@ -1,0 +1,22 @@
+# Отчёты, логи
+*.log
+*.txt
+!README.txt
+reports/
+output/
+
+# Секреты
+.env
+*.key
+*.pem
+config.local.*
+
+# Системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+
+# Настройки
+.vscode/
+.idea/
