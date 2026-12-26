@@ -1,6 +1,11 @@
 # Powershell: сбор базовой инфы о системе и сети
 
-# вывод результата в терминал и сохранение в текстовый файл с датой, report-2026-12.26.txt
+$date = Get-Date -Format 'yyyy-MM-dd'
+# Get-Date -Format 'yyyy-MM-dd' - дает дату в формате 2026-12-27
+$reportPath = Join-Path $PSScriptRoot "report-$date.txt"
+# Join-Path $PSScriptRoot ... - сохраняет отчет рядом со скриптом, откуда бы ты его не запустил
+Start-Transcript -Path $reportPath -Force
+# Start-Transcript - сам все записывает в файл
 
 $os = Get-CimInstance Win32_OperatingSystem
 $uptime = (Get-Date) - $os.LastBootUpTime
@@ -67,3 +72,5 @@ Get-service -Name $services -ErrorAction SilentlyContinue |
     Select-object Name, DisplayName, Status, StartType |
     Sort-object Status, Name | 
     Format-Table -AutoSize
+
+Stop-Transcript

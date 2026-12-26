@@ -3,6 +3,7 @@
 *.txt
 !README.txt
 reports/
+report-*.txt
 output/
 
 # Секреты
