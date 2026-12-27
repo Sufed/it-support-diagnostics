@@ -1,12 +1,13 @@
 # it-support-diagnostics
 
 ```
-idea for this project: Collecting basic system information using a single script.
-    System Information
-    Network Information
-    Disk Space Information
-    Service Status Check
-And output of results to the terminal, and saving to a file with the date (report-2026-12.26.txt)
+ Idea for this project: Collecting basic system information using a single script:
+    System Information,
+    Network Information,
+    Disk Space Information,
+    Service Status Check,
+    Output of results to the terminal,
+    Saving results to a file with the date (report-2026-12.26.txt).
 
 it-support-diagnostics/
 ├── windows/
