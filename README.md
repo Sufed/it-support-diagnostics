@@ -10,9 +10,46 @@ And output of results to the terminal, and saving to a file with the date (repor
 
 it-support-diagnostics/
 ├── windows/
-│   └── diag.ps1        
+│   └── diag.ps1
 ├── linux/
-│   └── diag.sh         
-├── .gitignore          
-└── README.md           
+│   └── diag.sh
+├── .gitignore
+└── README.md
+```
+```
+What the script shows:
+
+Hostname       : NONAME
+Username       : noname
+OS             : Microsoft Windows 11 Pro
+Version        : 10.0.20000
+LastBootUpTime : 27.12.2026 22:32:16
+Uptime         : 0 days, 1 hours, 7 minutes
+
+Interface                  IPAddress   MacAddress       
+---------                  ---------   ----------       
+vEthernet (Default Switch) 00.00.00    00-00-00-00-00-00
+Ethernet                               00-00-00-00-00-00
+vEthernet (Bridge)         192.168.0.3 00-00-00-00-00-00
+
+
+Ping_8_8_8_8    : OK
+Ping_google_com : OK
+DNS_Resolve     : 00.00.00.00, 00.00.00.00, 00.00.00.00, 00.00.00.00, 00.00.00.00
+
+Name  UsedGB FreeGB
+----  ------ ------
+C    1159,98  702,3
+D     121,19 102,25
+E     235,59 695,79
+
+
+Name      DisplayName                                       Status StartType
+----      -----------                                       ------ ---------
+W32Time   Windows Time Service                             Stopped    Manual
+WinDefend AnitVirus Microsoft Defender                     Stopped  Disabled
+wuauserv  Update Center Windows                            Stopped    Manual
+Dhcp      DHCP-client                                      Running Automatic
+Dnscache  DNS-client                                       Running Automatic
+Spooler   Print Manager                                    Running Automatic
 ```
