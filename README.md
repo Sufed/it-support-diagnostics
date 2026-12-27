@@ -14,4 +14,5 @@ it-support-diagnostics/
 ├── linux/
 │   └── diag.sh         
 ├── .gitignore          
-└── README.md           ```
+└── README.md           
+```
