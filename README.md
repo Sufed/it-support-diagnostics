@@ -1,6 +1,7 @@
 # it-support-diagnostics
 
-```idea for this project: Collecting basic system information using a single script.
+```
+idea for this project: Collecting basic system information using a single script.
     System Information
     Network Information
     Disk Space Information
