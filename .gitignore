@@ -1,4 +1,4 @@
-# Отчёты, логи
+# Reports, logs
 *.log
 *.txt
 !README.txt
@@ -6,18 +6,18 @@ reports/
 report-*.txt
 output/
 
-# Секреты
+# Secrets
 .env
 *.key
 *.pem
 config.local.*
 
-# Системный мусор
+# System trash
 Thumbs.db
 desktop.ini
 .DS_Store
 *~
 
-# Настройки
+# Settings
 .vscode/
 .idea/
