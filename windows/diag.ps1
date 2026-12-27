@@ -21,7 +21,7 @@ $uptime = (Get-Date) - $os.LastBootUpTime
     Version        = $os.Version
     LastBootUpTime = $os.LastBootUpTime
     Uptime         = "{0} days, {1} hours, {2} minutes" -f $uptime.Days, $uptime.Hours, $uptime.Minutes
-} | Format-List
+} | Format-List | Out-String | ForEach-Object { $_.Trim() }
 # Format-list выводит данные в виде списка
 
 # Network Information
@@ -49,7 +49,7 @@ $dnsResult = Resolve-DnsName -Name 'google.com' -Type A -ErrorAction SilentlyCon
     Ping_8_8_8_8    = if ($pingIP) { 'OK' } else { 'FAIL' }
     Ping_google_com = if ($pingDomain) { 'OK' } else { 'FAIL' }
     DNS_Resolve     = if ($dnsResult) { ($dnsResult.IPAddress -join ', ') } else { 'FAIL' }
-} | Format-List
+} | Format-List | Out-String | ForEach-Object { $_.Trim() }
 
 # Disk Space Information
 
@@ -71,6 +71,8 @@ $services = @(
 Get-service -Name $services -ErrorAction SilentlyContinue |
     Select-object Name, DisplayName, Status, StartType |
     Sort-object Status, Name | 
-    Format-Table -AutoSize
+    Format-Table -AutoSize |
+    Out-String |
+    Foreach-Object { $_.Trim() }
 
 Stop-Transcript
