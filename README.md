@@ -1,6 +1,6 @@
 # it-support-diagnostics
 
-Idea for this project: Collecting basic system information using a single script.
+idea for this project: Collecting basic system information using a single script.
     System Information
     Network Information
     Disk Space Information
@@ -11,6 +11,6 @@ And output of results to the terminal, and saving to a file with the date (repor
 ├── windows/
 │   └── diag.ps1        
 ├── linux/
-│   └── diag.sh         
-├── .gitignore          
-└── README.md           ```
+│   └── diag.sh         # Bash: то же самое для Linux
+├── .gitignore          # игнорируем логи и сгенерированные отчёты
+└── README.md           # описание, как запустить и пример вывода```
