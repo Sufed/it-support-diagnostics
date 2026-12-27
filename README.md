@@ -1,6 +1,6 @@
 # it-support-diagnostics
 
-idea for this project
+Idea for this project: Collecting basic system information using a single script.
 
 ```it-support-diagnostics/
 ├── windows/
