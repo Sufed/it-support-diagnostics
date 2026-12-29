@@ -1,4 +1,4 @@
-# Repo structure 
+## Repo structure 
 ```
 it-support-diagnostics/
 ├── windows/
@@ -9,7 +9,7 @@ it-support-diagnostics/
 └── README.md
 ```
 
-# Idea for this project: Collecting basic system information using a single script:
+## Idea for this project: Collecting basic system information using a single script:
 ```
     System Information,
     Network Information,
@@ -19,7 +19,7 @@ it-support-diagnostics/
     Saving results to a file with the date (report-2026-12.26.txt).
 ```
 
-# Windows script:
+## Windows script:
 ```
 Hostname       : NONAME
 Username       : noname
@@ -56,7 +56,7 @@ Dnscache  DNS-client                                       Running Automatic
 Spooler   Print Manager                                    Running Automatic
 ```
 
-# Linux Script:
+## Linux Script:
 ```
 System Information:
 Hostname : NoName
