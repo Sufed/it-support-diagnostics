@@ -1,14 +1,5 @@
-# it-support-diagnostics
-
+# Repo structure 
 ```
- Idea for this project: Collecting basic system information using a single script:
-    System Information,
-    Network Information,
-    Disk Space Information,
-    Service Status Check,
-    Output of results to the terminal,
-    Saving results to a file with the date (report-2026-12.26.txt).
-
 it-support-diagnostics/
 ├── windows/
 │   └── diag.ps1
@@ -17,9 +8,19 @@ it-support-diagnostics/
 ├── .gitignore
 └── README.md
 ```
-```
-What the script shows:
 
+# Idea for this project: Collecting basic system information using a single script:
+```
+    System Information,
+    Network Information,
+    Disk Space Information,
+    Service Status Check,
+    Output of results to the terminal,
+    Saving results to a file with the date (report-2026-12.26.txt).
+```
+
+# Windows script:
+```
 Hostname       : NONAME
 Username       : noname
 OS             : Microsoft Windows 11 Pro
@@ -53,4 +54,42 @@ wuauserv  Update Center Windows                            Stopped    Manual
 Dhcp      DHCP-client                                      Running Automatic
 Dnscache  DNS-client                                       Running Automatic
 Spooler   Print Manager                                    Running Automatic
+```
+
+# Linux Script:
+```
+System Information:
+Hostname : NoName
+Username : NoName
+OS Name  : Ubuntu 26.04.1 LTS
+Kernel   : 6.18.54.1-microsoft-standard-WSL2
+Lastboot : 2026-12-29 11:19:10
+Uptime   : up 22 minutes
+
+Network Connectivity Check:
+Ping to 8.8.8.8: OK
+Ping to google.com: OK
+
+Disk Space Information:
+Filesystem      Size  Used Avail Use% Mounted on
+none            7.8G     0  7.8G   0% /usr/lib/modules/6.18.54.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/lib/linux-tools/6.18.54.1-microsoft-standard-WSL2
+drivers         1.9T  1.4T  525G  72% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.9G  954G   1% /
+none            7.8G     0  7.8G   0% /usr/lib/wsl/lib
+rootfs          7.8G  3.4M  7.8G   1% /init
+none            7.8G   80K  7.8G   1% /mnt/wslg/versions.txt
+none            7.8G   80K  7.8G   1% /mnt/wslg/doc
+C:\             1.9T  1.4T  525G  72% /mnt/c
+D:\             224G  122G  103G  55% /mnt/d
+E:\             932G  236G  696G  26% /mnt/e
+
+Service Status Check:
+ssh: Inactive
+cron: Active
+nginx: Inactive
+mysql: Inactive
+docker: Inactive
+
+Report saved to: report-2026-12-29.txt
 ```
