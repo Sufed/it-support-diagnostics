@@ -1,13 +1,8 @@
 #!/usr/bin/env bash
 
+REPORT_FILE="report-$(date +%Y-%m-%d).txt"
+exec > >(tee "$REPORT_FILE") 2>&1
 # Bash: сбор базовой инфы о системе и сети
-
-# Версия OC и время работы, 
-# IP-адрес, MAC-адрес, имя хоста, имя пользователя,
-# свободное место на дисках и загрузка RAM памяти,
-# проверка DNS и доступность сети (ping 8.8.8.8/google.com),
-# статус ключевых служб Windows, 
-# вывод результата в терминал и сохранение в текстовый файл с датой, report-2026-12.26.txt
 
 #System Information
 
@@ -60,3 +55,6 @@ for SERVICE in "${SERVICES[@]}"; do
         echo "$SERVICE: Inactive"
     fi
 done
+
+echo ""
+echo "Report saved to: $REPORT_FILE"
